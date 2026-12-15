@@ -9,7 +9,6 @@
     content="Level Up Arena Gladstone inside Gladstone Central Shopping Centre — indoor kids play area, family cafe, arcade arena, and private party rooms &amp; packages all under one roof."
   />
 
-  <!-- Fonts matching https://demo.lua.axis3.dev/ (Anton + Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -22,7 +21,23 @@
 <body>
 
   <!-- ======================================================================
-       Header & Navigation
+       TopBar (Matches @lua/ui TopBar)
+       ====================================================================== -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <a href="tel:+61755500123" class="topbar__link">(07) 5550 0123</a>
+      <span class="topbar__divider" aria-hidden="true"></span>
+      <a href="#locations" class="topbar__link">Gladstone Central Shopping Centre, QLD</a>
+      <span class="topbar__divider" aria-hidden="true"></span>
+      <div class="topbar__socials" aria-label="Social media">
+        <a href="#contact" class="topbar__social" aria-label="Facebook">FB</a>
+        <a href="#contact" class="topbar__social" aria-label="Instagram">IG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Sticky Header & Navigation
        ====================================================================== -->
   <header class="site-header">
     <div class="header-inner">
@@ -98,7 +113,7 @@
   <main id="top">
 
     <!-- ====================================================================
-         Hero Section
+         Hero Section (Matches Hero.module.css)
          ==================================================================== -->
     <section class="hero" aria-label="Level Up Arena Gladstone Hero">
       <img
@@ -109,32 +124,35 @@
       <div class="hero__scrim" aria-hidden="true"></div>
 
       <div class="hero__content">
-        <div class="hero__location-badge">
-          Gladstone Central Shopping Centre · Queensland
-        </div>
-        <h1 class="display-heading hero__title">
+        <h1 class="hero__title">
           Level Up Your Fun
           <span class="hero__title-accent">All Under One Roof</span>
         </h1>
         <p class="hero__subtitle">
-          Gladstone's dedicated indoor family entertainment hub — featuring a multi-level
-          kids play area, barista cafe, neon arcade arena, and private party rooms inside
-          Gladstone Central Shopping Centre.
+          Gladstone's indoor family entertainment hub inside Gladstone Central Shopping
+          Centre — featuring a multi-level indoor kids play area, barista cafe, neon arcade
+          arena, and private party rooms.
         </p>
         <div class="hero__actions">
           <a href="/book?location=gladstone" class="btn btn--primary btn--lg">Book Your Slot</a>
-          <a href="/enquire?type=party&amp;location=gladstone" class="btn btn--outline btn--lg">Enquire About Parties</a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Activity Split 1: Indoor Kids Play Area (Green Panel)
+         Activity Split 1: Indoor Kids Play Area (Media Left · Green Panel)
          ==================================================================== -->
     <section id="play-area" class="split-section split-section--play">
+      <div class="split-section__media">
+        <img
+          src="assets/kids-play.jpg"
+          alt="Multi-level indoor kids soft play area with slides and climbing zones at Level Up Arena Gladstone"
+          loading="lazy"
+        />
+      </div>
       <div class="split-section__panel">
-        <span class="eyebrow eyebrow--dark">Indoor Kids Play Area</span>
-        <h2 class="display-heading split-section__title">Climb, Slide &amp; Explore</h2>
+        <span class="split-section__eyebrow">Indoor Kids Play Area</span>
+        <h2 class="split-section__title">Climb, Slide &amp; Explore</h2>
         <p class="split-section__lead">
           Let the kids burn energy rain, hail, or shine in our air-conditioned, multi-level
           soft-play arena built for safe, active adventures from toddlers to tweens.
@@ -152,22 +170,15 @@
           Book Slots
         </a>
       </div>
-      <div class="split-section__media">
-        <img
-          src="assets/kids-play.jpg"
-          alt="Multi-level indoor kids soft play area with slides and climbing zones at Level Up Arena Gladstone"
-          loading="lazy"
-        />
-      </div>
     </section>
 
     <!-- ====================================================================
-         Activity Split 2: Arena Cafe (Teal Panel — Reversed)
+         Activity Split 2: Arena Cafe (Media Right · Teal Panel)
          ==================================================================== -->
-    <section id="cafe" class="split-section split-section--cafe split-section--reverse">
+    <section id="cafe" class="split-section split-section--cafe">
       <div class="split-section__panel">
-        <span class="eyebrow eyebrow--dark">Arena Cafe</span>
-        <h2 class="display-heading split-section__title">Sip, Snack &amp; Recharge</h2>
+        <span class="split-section__eyebrow">Arena Cafe</span>
+        <h2 class="split-section__title">Sip, Snack &amp; Recharge</h2>
         <p class="split-section__lead">
           Relax with a freshly brewed barista coffee while keeping an easy eye on the kids.
           Our in-house cafe serves crowd-pleasing meals, cold drinks, and party platters.
@@ -195,12 +206,19 @@
     </section>
 
     <!-- ====================================================================
-         Activity Split 3: Arcade Arena (Magenta Panel)
+         Activity Split 3: Arcade Arena (Media Left · Magenta Panel)
          ==================================================================== -->
     <section id="arcade" class="split-section split-section--arcade">
+      <div class="split-section__media">
+        <img
+          src="assets/arcade.jpg"
+          alt="Neon-lit arcade arena with racing and ticket redemption machines"
+          loading="lazy"
+        />
+      </div>
       <div class="split-section__panel">
-        <span class="eyebrow eyebrow--white">Arcade Arena</span>
-        <h2 class="display-heading split-section__title">Game Like Never Before</h2>
+        <span class="split-section__eyebrow">Arcade Arena</span>
+        <h2 class="split-section__title">Game Like Never Before</h2>
         <p class="split-section__lead">
           Step into a neon-lit arcade packed with the latest racing simulators, skill
           shooters, claw machines, and ticket redemption favourites — walk in anytime.
@@ -217,22 +235,15 @@
           See What's On
         </a>
       </div>
-      <div class="split-section__media">
-        <img
-          src="assets/arcade.jpg"
-          alt="Neon-lit arcade arena with racing and ticket redemption machines"
-          loading="lazy"
-        />
-      </div>
     </section>
 
     <!-- ====================================================================
-         Activity Split 4: Party Rooms & Packages (Royal Indigo — Reversed)
+         Activity Split 4: Party Rooms & Packages (Media Right · Royal Panel)
          ==================================================================== -->
-    <section id="party-rooms" class="split-section split-section--party split-section--reverse">
+    <section id="party-rooms" class="split-section split-section--party">
       <div class="split-section__panel">
-        <span class="eyebrow">Party Rooms &amp; Packages</span>
-        <h2 class="display-heading split-section__title">Celebrate Without the Stress</h2>
+        <span class="split-section__eyebrow">Party Rooms &amp; Packages</span>
+        <h2 class="split-section__title">Celebrate Without the Stress</h2>
         <p class="split-section__lead">
           Host an unforgettable birthday or group celebration in our private themed party
           rooms. We bundle play entry, arcade credits, cafe food, and cleanup into one easy booking.
@@ -259,153 +270,150 @@
     </section>
 
     <!-- ====================================================================
-         Gladstone Spotlight (#about)
+         Gladstone Spotlight (#about — Matches GladstoneComingSoon.module.css)
          ==================================================================== -->
     <section id="about" class="spotlight">
-      <div class="container">
-        <p class="eyebrow spotlight__eyebrow">Gladstone, Queensland</p>
-        <h2 class="display-heading spotlight__title">
-          Gladstone's Kids Play Area
-        </h2>
-        <div class="status-pill">
-          <span class="status-pill__dot" aria-hidden="true"></span>
-          Coming Soon
+      <div class="spotlight__inner">
+        <p class="spotlight__eyebrow">Gladstone, Queensland</p>
+        <h2 class="spotlight__title">Gladstone's Kids Play Area</h2>
+
+        <div class="status-row">
+          <span class="status-row__rule" aria-hidden="true"></span>
+          <p class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            Coming Soon
+          </p>
+          <span class="status-row__rule" aria-hidden="true"></span>
         </div>
+
+        <p class="spotlight__body">
+          Four purpose-built indoor zones designed for kids, parents, and unforgettable
+          family days out in cool air-conditioned comfort.
+        </p>
         <p class="spotlight__address">
-          Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone,
-          Queensland, 4680. Four purpose-built zones designed for kids, parents, and
-          unforgettable family days out.
+          Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone, Queensland, 4680
         </p>
 
-        <div class="facility-grid">
-          <article class="facility-card">
-            <span class="facility-card__index">01</span>
-            <h3 class="display-heading facility-card__title">Indoor Kids Play Area</h3>
+        <ul class="facility-grid">
+          <li class="facility-card">
+            <h3 class="facility-card__title">Indoor Kids Play Area</h3>
             <p class="facility-card__desc">
               Multi-level climbing structures, slides, and a dedicated toddler zone in cool air-conditioned comfort.
             </p>
-          </article>
-          <article class="facility-card">
-            <span class="facility-card__index">02</span>
-            <h3 class="display-heading facility-card__title">Cafe</h3>
+          </li>
+          <li class="facility-card">
+            <h3 class="facility-card__title">Cafe</h3>
             <p class="facility-card__desc">
               Fresh barista coffee, family meals, snacks, and party platters served right beside the play zone.
             </p>
-          </article>
-          <article class="facility-card">
-            <span class="facility-card__index">03</span>
-            <h3 class="display-heading facility-card__title">Arcade</h3>
+          </li>
+          <li class="facility-card">
+            <h3 class="facility-card__title">Arcade</h3>
             <p class="facility-card__desc">
               Walk-in neon arcade packed with skill games, racing simulators, tickets, and a stocked prize counter.
             </p>
-          </article>
-          <article class="facility-card">
-            <span class="facility-card__index">04</span>
-            <h3 class="display-heading facility-card__title">Party Rooms &amp; Packages</h3>
+          </li>
+          <li class="facility-card">
+            <h3 class="facility-card__title">Party Rooms &amp; Packages</h3>
             <p class="facility-card__desc">
               Private rooms with bundled play passes, arcade tokens, and cafe food for effortless birthdays.
             </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Parties & Events Band (#parties — Matches Parties.module.css)
+         ==================================================================== -->
+    <section id="parties" class="parties-band">
+      <div class="parties-band__layout">
+        <div>
+          <span class="parties-band__eyebrow">Parties &amp; Events</span>
+          <h2 class="parties-band__title">A New Way to Play, Celebrate &amp; Connect</h2>
+          <p class="parties-band__lead">
+            Whether you're planning a kids birthday party, a school excursion, a local
+            playgroup catch-up, or a junior club wind-up, our Gladstone team handles the
+            space, food, and fun.
+          </p>
+          <a
+            href="/enquire?type=party&amp;location=gladstone"
+            class="btn btn--primary btn--lg parties-band__cta"
+          >
+            Enquire About Events
+          </a>
+        </div>
+
+        <div class="parties-grid">
+          <article class="party-tile">
+            <h3 class="party-tile__title">Birthdays</h3>
+            <p class="party-tile__desc">
+              Private party rooms with play entry, arcade game cards, cafe platters, and zero mess at home.
+            </p>
+          </article>
+          <article class="party-tile">
+            <h3 class="party-tile__title">Schools &amp; OSHC</h3>
+            <p class="party-tile__desc">
+              Safe, active holiday-program and excursion sessions tailored for primary school groups.
+            </p>
+          </article>
+          <article class="party-tile">
+            <h3 class="party-tile__title">Playgroups</h3>
+            <p class="party-tile__desc">
+              Weekday catch-ups for parents and toddlers with great coffee and dedicated junior soft-play.
+            </p>
+          </article>
+          <article class="party-tile">
+            <h3 class="party-tile__title">Clubs &amp; Families</h3>
+            <p class="party-tile__desc">
+              End-of-season junior club celebrations and family gatherings with flexible group catering.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Parties & Events Band (#parties)
-         ==================================================================== -->
-    <section id="parties" class="parties-band">
-      <div class="container">
-        <div class="parties-band__layout">
-          <div>
-            <span class="eyebrow">Parties &amp; Group Events</span>
-            <h2 class="display-heading parties-band__title">
-              A New Way to Play, Celebrate &amp; Connect
-            </h2>
-            <p class="parties-band__lead">
-              Whether you're planning a kids birthday party, a school excursion, a local
-              playgroup catch-up, or a sports club wind-up, our Gladstone team handles the
-              space, food, and fun.
-            </p>
-            <a
-              href="/enquire?type=party&amp;location=gladstone"
-              class="btn btn--primary btn--lg"
-            >
-              Enquire About Events
-            </a>
-          </div>
-
-          <div class="parties-grid">
-            <article class="party-tile">
-              <h3 class="display-heading party-tile__title">Birthdays</h3>
-              <p class="party-tile__desc">
-                Private party rooms with play entry, arcade game cards, cafe platters, and zero mess at home.
-              </p>
-            </article>
-            <article class="party-tile">
-              <h3 class="display-heading party-tile__title">Schools &amp; OSHC</h3>
-              <p class="party-tile__desc">
-                Safe, active holiday-program and excursion sessions tailored for primary school groups.
-              </p>
-            </article>
-            <article class="party-tile">
-              <h3 class="display-heading party-tile__title">Playgroups</h3>
-              <p class="party-tile__desc">
-                Weekday catch-ups for parents and toddlers with great coffee and dedicated junior soft-play.
-              </p>
-            </article>
-            <article class="party-tile">
-              <h3 class="display-heading party-tile__title">Clubs &amp; Families</h3>
-              <p class="party-tile__desc">
-                End-of-season junior club celebrations and family gatherings with flexible group catering.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Our Location (#locations)
+         Our Location (#locations — Matches Locations.module.css)
          ==================================================================== -->
     <section id="locations" class="locations-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Our Location</span>
-          <h2 class="display-heading section-header__title">Find Us in Gladstone Central</h2>
-          <p class="section-header__lead">
-            Conveniently located inside Gladstone Central Shopping Centre with easy
-            undercover parking and four entertainment zones under one roof.
-          </p>
-        </div>
+      <div class="locations-section__inner">
+        <p class="locations-section__eyebrow">Our Location</p>
+        <h2 class="locations-section__heading">Find Us in Gladstone</h2>
 
         <div class="locations-grid">
-          <article class="location-card location-card--featured">
-            <div>
-              <div class="location-card__top">
-                <span class="location-card__badge">Gladstone · QLD</span>
-              </div>
-              <h3 class="display-heading location-card__title">Level Up Arena Gladstone</h3>
-              <div class="location-card__meta">
-                <p><strong>Address:</strong> Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone QLD 4680</p>
-                <p><strong>Hours:</strong> Coming soon</p>
-                <p><strong>Parking:</strong> Free undercover shopping centre parking</p>
-              </div>
-              <div class="tag-list">
-                <span class="tag">Indoor Kids Play Area</span>
-                <span class="tag">Cafe</span>
-                <span class="tag">Arcade</span>
-                <span class="tag">Party Rooms &amp; Packages</span>
-              </div>
+          <article class="location-card">
+            <h3 class="location-card__title">Level Up Arena Gladstone</h3>
+            <address class="location-card__address">
+              Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone QLD 4680
+              <span class="location-card__directions">Free undercover shopping centre parking right outside.</span>
+            </address>
+            <p class="location-card__hours"><strong>Hours:</strong> Coming soon</p>
+            <div class="location-card__contact">
+              <a href="tel:+61755500123">(07) 5550 0123</a>
             </div>
+            <div class="location-card__intro">
+              <p class="location-card__intro-title">Four indoor zones under one roof</p>
+              <p class="location-card__intro-body">
+                Built for Central Queensland families — combine active soft-play, barista coffee,
+                arcade games, and private birthday parties in one air-conditioned stop.
+              </p>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Indoor Kids Play Area</li>
+              <li class="tag">Cafe</li>
+              <li class="tag">Arcade</li>
+              <li class="tag">Party Rooms &amp; Packages</li>
+            </ul>
             <div class="location-card__actions">
               <a href="/book?location=gladstone" class="btn btn--primary">Book at Gladstone</a>
               <a
                 href="https://www.google.com/maps/search/?api=1&amp;query=Gladstone+Central+Shopping+Centre+45-69+Dawson+Road+Gladstone+QLD+4680"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--outline"
+                class="directions-link"
               >
-                Get Directions
+                Get Directions →
               </a>
             </div>
           </article>
@@ -414,220 +422,217 @@
     </section>
 
     <!-- ====================================================================
-         Pricing Section (#pricing)
+         Pricing (#pricing — Matches Pricing.module.css)
          ==================================================================== -->
     <section id="pricing" class="pricing-section">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Simple Pricing</span>
-          <h2 class="display-heading section-header__title">Play Your Way</h2>
-          <p class="section-header__lead">
-            All prices are in AUD and include GST. View sessions, party packages, and
-            walk-in options for Level Up Arena Gladstone.
+      <div class="pricing-section__inner">
+        <div class="pricing-header">
+          <h2 class="pricing-header__heading">Simple Pricing</h2>
+          <p class="pricing-header__caption">
+            All prices are in AUD and include GST. Play passes shown as Mon–Fri / Sat–Sun.
           </p>
         </div>
 
         <div class="pricing-grid">
           <article class="pricing-card">
-            <div>
-              <span class="eyebrow">Book Online</span>
-              <h3 class="display-heading pricing-card__title">Indoor Kids Play Area</h3>
-              <p class="pricing-card__sub">Pre-book your play session online or walk in on the day. Prices shown as Mon–Fri / Sat–Sun.</p>
+            <h3 class="pricing-card__title pricing-card__title--green">Indoor Kids Play Area</h3>
+            <p class="pricing-card__sub">Pre-book online or walk in on the day (Mon–Fri / Sat–Sun).</p>
 
-              <p class="pricing-group-title">Children (1–12 Years)</p>
-              <div class="pricing-rows">
-                <div class="pricing-row">
-                  <span class="pricing-row__label">60 Mins Pass</span>
-                  <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">120 Mins Pass</span>
-                  <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">All Day Pass</span>
-                  <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
-                </div>
-              </div>
+            <p class="pricing-group-title">Children (1–12 Years)</p>
+            <ul class="pricing-rows">
+              <li class="pricing-row">
+                <span class="pricing-row__label">60 Mins Pass</span>
+                <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">120 Mins Pass</span>
+                <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">All Day Pass</span>
+                <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
+              </li>
+            </ul>
 
-              <p class="pricing-group-title">Adults / Spectators (13+ Years)</p>
-              <div class="pricing-rows">
-                <div class="pricing-row">
-                  <span class="pricing-row__label">60 Mins Pass</span>
-                  <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">120 Mins Pass</span>
-                  <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">All Day Pass</span>
-                  <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Adults with Kids</span>
-                  <span class="pricing-row__price">Free</span>
-                </div>
-              </div>
+            <p class="pricing-group-title">Adults / Spectators (13+ Years)</p>
+            <ul class="pricing-rows">
+              <li class="pricing-row">
+                <span class="pricing-row__label">60 Mins Pass</span>
+                <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">120 Mins Pass</span>
+                <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">All Day Pass</span>
+                <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Adults with Kids</span>
+                <span class="pricing-row__price">Free</span>
+              </li>
+            </ul>
+
+            <div class="pricing-card__cta">
+              <a
+                href="/book?activity=kids-play&amp;location=gladstone"
+                class="btn btn--primary btn--full"
+              >
+                Book Now
+              </a>
             </div>
-            <a
-              href="/book?activity=kids-play&amp;location=gladstone"
-              class="btn btn--primary btn--full"
-            >
-              Book Now
-            </a>
           </article>
 
           <article class="pricing-card">
-            <div>
-              <span class="eyebrow">Private Rooms</span>
-              <h3 class="display-heading pricing-card__title">Party Packages</h3>
-              <p class="pricing-card__sub">Everything included for an effortless Gladstone birthday.</p>
-              <div class="pricing-rows">
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Private Themed Party Room</span>
-                  <span class="pricing-row__price">Included</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Play Entry + Arcade Credits</span>
-                  <span class="pricing-row__price">Included</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Cafe Party Food &amp; Drinks</span>
-                  <span class="pricing-row__price">Included</span>
-                </div>
-              </div>
+            <h3 class="pricing-card__title pricing-card__title--teal">Party Packages</h3>
+            <p class="pricing-card__sub">Private rooms &amp; all-in-one Gladstone birthday bundles.</p>
+
+            <ul class="pricing-rows">
+              <li class="pricing-row">
+                <span class="pricing-row__label">Private Themed Party Room</span>
+                <span class="pricing-row__price">Included</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Play Entry + Arcade Credits</span>
+                <span class="pricing-row__price">Included</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Cafe Party Food &amp; Drinks</span>
+                <span class="pricing-row__price">Included</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Setup &amp; Cleanup</span>
+                <span class="pricing-row__price">Included</span>
+              </li>
+            </ul>
+
+            <div class="pricing-card__cta">
+              <a
+                href="/enquire?type=party&amp;location=gladstone"
+                class="btn btn--primary btn--full"
+              >
+                Enquire Now
+              </a>
             </div>
-            <a
-              href="/enquire?type=party&amp;location=gladstone"
-              class="btn btn--primary btn--full"
-            >
-              Enquire Now
-            </a>
           </article>
 
           <article class="pricing-card">
-            <div>
-              <span class="eyebrow">Walk In Anytime</span>
-              <h3 class="display-heading pricing-card__title">Arcade &amp; Cafe</h3>
-              <p class="pricing-card__sub">No booking required — drop in for games, prizes, and coffee.</p>
-              <div class="pricing-rows">
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Arcade Game Cards</span>
-                  <span class="pricing-row__price">Walk In</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Tickets &amp; Prize Redemption</span>
-                  <span class="pricing-row__price">Included</span>
-                </div>
-                <div class="pricing-row">
-                  <span class="pricing-row__label">Barista Coffee &amp; Snacks</span>
-                  <span class="pricing-row__price">All Day</span>
-                </div>
-              </div>
+            <h3 class="pricing-card__title pricing-card__title--magenta">Arcade &amp; Cafe</h3>
+            <p class="pricing-card__sub">Walk in anytime, no booking required.</p>
+
+            <ul class="pricing-rows">
+              <li class="pricing-row">
+                <span class="pricing-row__label">Arcade Game Cards</span>
+                <span class="pricing-row__price">Walk In</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Tickets &amp; Prize Redemption</span>
+                <span class="pricing-row__price">Included</span>
+              </li>
+              <li class="pricing-row">
+                <span class="pricing-row__label">Barista Coffee &amp; Snacks</span>
+                <span class="pricing-row__price">All Day</span>
+              </li>
+            </ul>
+
+            <div class="pricing-card__cta">
+              <a href="#arcade" class="btn btn--primary btn--full">See the Arcade</a>
             </div>
-            <a href="#arcade" class="btn btn--outline btn--full">See the Arcade</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Why Level Up Gladstone (Balanced 3x2 Grid)
+         Why Level Up (Matches WhyUs.module.css — 44x44 lime numeral badges)
          ==================================================================== -->
     <section class="why-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Why Level Up Gladstone</span>
-          <h2 class="display-heading section-header__title">Built for Central Queensland Families</h2>
-        </div>
+      <div class="why-section__inner">
+        <h2 class="why-section__heading">Why Level Up Gladstone</h2>
 
         <div class="why-grid">
           <article class="why-card">
             <span class="why-card__num">01</span>
-            <h3 class="display-heading why-card__title">All-Weather Air-Conditioned Fun</h3>
-            <p class="why-card__desc">
-              Beat the Queensland heat or rainy weekends in a cool, bright, fully indoor arena designed for year-round comfort.
-            </p>
+            <div>
+              <h3 class="why-card__title">All-Weather Air-Conditioned Fun</h3>
+              <p class="why-card__desc">
+                Beat the Queensland heat or rainy weekends in a cool, bright, fully indoor arena designed for year-round comfort.
+              </p>
+            </div>
           </article>
           <article class="why-card">
             <span class="why-card__num">02</span>
-            <h3 class="display-heading why-card__title">Something for Every Age</h3>
-            <p class="why-card__desc">
-              Toddlers get a dedicated soft-play zone, older kids hit the multi-level slides and arcade, and parents unwind at the cafe.
-            </p>
+            <div>
+              <h3 class="why-card__title">Something for Every Age</h3>
+              <p class="why-card__desc">
+                Toddlers get a dedicated soft-play zone, older kids hit the multi-level slides and arcade, and parents unwind at the cafe.
+              </p>
+            </div>
           </article>
           <article class="why-card">
             <span class="why-card__num">03</span>
-            <h3 class="display-heading why-card__title">Safe, Clean &amp; Supervised</h3>
-            <p class="why-card__desc">
-              Thoughtful floor layouts give parents clear sightlines across the play area, backed by friendly on-floor staff.
-            </p>
+            <div>
+              <h3 class="why-card__title">Safe, Clean &amp; Supervised</h3>
+              <p class="why-card__desc">
+                Thoughtful floor layouts give parents clear sightlines across the play area, backed by friendly on-floor staff.
+              </p>
+            </div>
           </article>
           <article class="why-card">
             <span class="why-card__num">04</span>
-            <h3 class="display-heading why-card__title">Stress-Free Party Hosting</h3>
-            <p class="why-card__desc">
-              Book a private room with play passes, arcade tokens, and cafe platters all handled by our team from setup to pack-down.
-            </p>
+            <div>
+              <h3 class="why-card__title">Stress-Free Party Hosting</h3>
+              <p class="why-card__desc">
+                Book a private room with play passes, arcade tokens, and cafe platters all handled by our team from setup to pack-down.
+              </p>
+            </div>
           </article>
           <article class="why-card">
             <span class="why-card__num">05</span>
-            <h3 class="display-heading why-card__title">Epic Arcade Prize Counter</h3>
-            <p class="why-card__desc">
-              Win tickets on classic and modern skill machines and trade them in for plush toys, games, and novelty prizes.
-            </p>
+            <div>
+              <h3 class="why-card__title">Epic Arcade Prize Counter</h3>
+              <p class="why-card__desc">
+                Win tickets on classic and modern skill machines and trade them in for plush toys, games, and novelty prizes.
+              </p>
+            </div>
           </article>
           <article class="why-card">
             <span class="why-card__num">06</span>
-            <h3 class="display-heading why-card__title">Central Gladstone Location</h3>
-            <p class="why-card__desc">
-              Conveniently located inside Gladstone Central Shopping Centre on Dawson Road with easy undercover parking.
-            </p>
+            <div>
+              <h3 class="why-card__title">Central Gladstone Location</h3>
+              <p class="why-card__desc">
+                Conveniently located inside Gladstone Central Shopping Centre on Dawson Road with easy undercover parking.
+              </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Gallery Section (Balanced 3x2 Grid + Lightbox)
+         Gallery (Matches Gallery.module.css — Edge-to-edge 1:1 square grid)
          ==================================================================== -->
-    <section id="gallery" class="gallery-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Inside the Arena</span>
-          <h2 class="display-heading section-header__title">See What Awaits at Gladstone</h2>
-          <p class="section-header__lead">
-            Click any photo to view full size.
-          </p>
-        </div>
-
-        <div class="gallery-grid">
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Level Up Arena — Gladstone Central">
-            <img src="assets/hero-gladstone.jpg" alt="Level Up Arena Gladstone storefront and interior" loading="lazy" />
-            <span class="gallery-item__caption">Gladstone Central Hub</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Indoor Kids Soft-Play Area">
-            <img src="assets/kids-play.jpg" alt="Multi-level indoor kids play area with slides" loading="lazy" />
-            <span class="gallery-item__caption">Indoor Kids Play Area</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Arena Cafe — Barista Coffee &amp; Snacks">
-            <img src="assets/cafe.jpg" alt="Barista espresso bar and seating at Arena Cafe" loading="lazy" />
-            <span class="gallery-item__caption">Arena Cafe</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Neon Arcade Arena">
-            <img src="assets/arcade.jpg" alt="Neon-lit arcade arena with racing and redemption games" loading="lazy" />
-            <span class="gallery-item__caption">Arcade Arena</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Private Party Rooms &amp; Packages">
-            <img src="assets/party-rooms.jpg" alt="Private birthday party room setup with balloons" loading="lazy" />
-            <span class="gallery-item__caption">Party Rooms</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-item data-caption="Ticket Redemption Prize Counter">
-            <img src="assets/prize-counter.jpg" alt="Illuminated arcade prize redemption counter stocked with prizes" loading="lazy" />
-            <span class="gallery-item__caption">Prize Counter</span>
-          </button>
-        </div>
+    <section id="gallery" class="gallery-section" aria-label="Venue photo gallery">
+      <div class="gallery-grid">
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Level Up Arena — Gladstone Central">
+          <img src="assets/hero-gladstone.jpg" alt="Level Up Arena Gladstone storefront and interior" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Indoor Kids Soft-Play Area">
+          <img src="assets/kids-play.jpg" alt="Multi-level indoor kids play area with slides" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Arena Cafe — Barista Coffee &amp; Snacks">
+          <img src="assets/cafe.jpg" alt="Barista espresso bar and seating at Arena Cafe" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Neon Arcade Arena">
+          <img src="assets/arcade.jpg" alt="Neon-lit arcade arena with racing and redemption games" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Private Party Rooms &amp; Packages">
+          <img src="assets/party-rooms.jpg" alt="Private birthday party room setup with balloons" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-gallery-item data-caption="Ticket Redemption Prize Counter">
+          <img src="assets/prize-counter.jpg" alt="Illuminated arcade prize redemption counter stocked with prizes" loading="lazy" />
+        </button>
       </div>
     </section>
 
@@ -659,7 +664,7 @@
           </a>
           <p class="footer-brand__desc">
             Indoor kids play area, family cafe, neon arcade, and private party rooms for
-            Gladstone and the Central Queensland community — part of the Level Up Arena family.
+            Gladstone and the Central Queensland community.
           </p>
         </div>
 
@@ -710,7 +715,7 @@
 
       <div class="footer-venues">
         <div class="footer-venue">
-          <h3 class="display-heading footer-venue__title">Level Up Arena Gladstone</h3>
+          <h3 class="footer-venue__title">Level Up Arena Gladstone</h3>
           <p class="footer-venue__text">
             Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone, Queensland, 4680<br />
             Phone: <a href="tel:+61755500123">(07) 5550 0123</a> ·
