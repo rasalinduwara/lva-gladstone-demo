@@ -182,4 +182,169 @@
       newsletterForm.reset();
     });
   }
+
+  /* 6. Live Footer Contact Sync from Admin / Public Catalogue API */
+  const footerLocationsEl = document.querySelector('[data-footer-locations]');
+
+  function formatTime12h(hhmm) {
+    if (!hhmm || typeof hhmm !== 'string') return '';
+    const parts = hhmm.split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1] || '0', 10);
+    if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+    const suffix = h >= 12 ? 'pm' : 'am';
+    const hour12 = h % 12 === 0 ? 12 : h % 12;
+    return hour12 + ':' + String(m).padStart(2, '0') + suffix;
+  }
+
+  function summariseOpeningHours(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return [];
+    const dayNames = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const sorted = rows.slice().sort(function (a, b) {
+      return (a.weekday || 0) - (b.weekday || 0);
+    });
+    const sig = function (r) {
+      return r.closed ? 'CLOSED' : formatTime12h(r.openTime) + '\u2013' + formatTime12h(r.closeTime);
+    };
+    if (sorted.length === 7 && !sorted[0].closed && sorted.every(function (r) { return sig(r) === sig(sorted[0]); })) {
+      return ['Open ' + sig(sorted[0]) + ', seven days.'];
+    }
+    const groups = [];
+    sorted.forEach(function (r) {
+      const label = sig(r);
+      const last = groups[groups.length - 1];
+      if (last && last.label === label && last.end + 1 === r.weekday) {
+        last.end = r.weekday;
+      } else {
+        groups.push({ start: r.weekday, end: r.weekday, label: label });
+      }
+    });
+    return groups.map(function (g) {
+      const span = g.start === g.end ? dayNames[g.start] : dayNames[g.start] + '\u2013' + dayNames[g.end];
+      return g.label === 'CLOSED' ? span + ': Closed' : span + ' ' + g.label;
+    });
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function renderFooterLocations(venues, enquiryHref) {
+    if (!footerLocationsEl || !Array.isArray(venues) || venues.length === 0) return;
+    footerLocationsEl.textContent = '';
+
+    venues.forEach(function (v) {
+      const card = el('div', 'footer-location');
+      card.appendChild(el('h3', 'footer-location__eyebrow', v.name || 'Level Up Arena'));
+
+      const addressLines = Array.isArray(v.addressLines) ? v.addressLines.slice() : [];
+      if (v.directions) addressLines.push(v.directions);
+      if (addressLines.length > 0) {
+        const addr = el('address', 'footer-location__address');
+        addressLines.forEach(function (line) {
+          addr.appendChild(el('span', 'footer-location__address-line', line));
+        });
+        card.appendChild(addr);
+      }
+
+      const hoursLines = summariseOpeningHours(v.openingHours);
+      hoursLines.forEach(function (line, idx) {
+        card.appendChild(el('p', idx === 0 ? 'footer-location__hours' : 'footer-location__hours-next', line));
+      });
+
+      let firstContact = true;
+      const contactClass = function () {
+        const cls = firstContact ? 'footer-location__contact footer-location__contact--first' : 'footer-location__contact';
+        firstContact = false;
+        return cls;
+      };
+
+      const phoneDisplay = v.phone && v.phone.display ? String(v.phone.display).trim() : '';
+      const phoneTel = v.phone && v.phone.tel ? String(v.phone.tel).trim() : '';
+      if (phoneDisplay) {
+        const p = el('p', contactClass());
+        p.appendChild(el('span', 'footer-location__label', 'Phone'));
+        p.appendChild(document.createTextNode(' '));
+        if (phoneTel) {
+          const a = el('a', 'footer-location__link', phoneDisplay);
+          a.href = 'tel:' + phoneTel;
+          p.appendChild(a);
+        } else {
+          p.appendChild(document.createTextNode(phoneDisplay));
+        }
+        card.appendChild(p);
+      }
+
+      const email = v.email ? String(v.email).trim() : '';
+      if (email) {
+        const p = el('p', contactClass());
+        p.appendChild(el('span', 'footer-location__label', 'Email'));
+        p.appendChild(document.createTextNode(' '));
+        const a = el('a', 'footer-location__link', email);
+        a.href = 'mailto:' + email;
+        p.appendChild(a);
+        card.appendChild(p);
+      }
+
+      if (enquiryHref) {
+        const p = el('p', contactClass());
+        p.appendChild(el('span', 'footer-location__label', 'Enquiries'));
+        p.appendChild(document.createTextNode(' '));
+        const a = el('a', 'footer-location__link', 'Send an enquiry');
+        a.href = enquiryHref;
+        p.appendChild(a);
+        card.appendChild(p);
+      }
+
+      if (v.mapsUrl) {
+        const p = el('p', contactClass());
+        const a = el('a', 'footer-location__link', 'Get directions');
+        a.href = v.mapsUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', 'Get directions to ' + (v.name || 'Level Up Arena') + ' (opens in a new tab)');
+        p.appendChild(a);
+        card.appendChild(p);
+      }
+
+      footerLocationsEl.appendChild(card);
+    });
+  }
+
+  let lastSyncAt = 0;
+  function syncFooterLocations() {
+    if (!footerLocationsEl) return;
+    const now = Date.now();
+    if (now - lastSyncAt < 5000) return;
+    lastSyncAt = now;
+
+    const isSameOrigin = window.location.hostname.indexOf('levelup-arena-web') !== -1 || window.location.hostname === 'localhost';
+    const catalogueUrl = isSameOrigin
+      ? '/api/v1/public/catalogue'
+      : 'https://levelup-arena-api.vercel.app/api/v1/public/catalogue';
+    const enquiryHref = isSameOrigin ? '/enquire' : 'https://levelup-arena-web.vercel.app/enquire';
+
+    fetch(catalogueUrl)
+      .then(function (res) {
+        if (!res.ok) throw new Error('catalogue ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && Array.isArray(data.venues) && data.venues.length > 0) {
+          renderFooterLocations(data.venues, enquiryHref);
+        }
+      })
+      .catch(function () {
+        // Keep static fallback HTML if offline or API unavailable
+      });
+  }
+
+  syncFooterLocations();
+  window.addEventListener('focus', syncFooterLocations);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') syncFooterLocations();
+  });
 })();
