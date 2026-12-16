@@ -25,7 +25,7 @@
        ====================================================================== -->
   <div class="topbar">
     <div class="topbar__inner">
-      <a href="tel:+61755500123" class="topbar__link">(07) 5550 0123</a>
+      <a href="tel:+61755500123" class="topbar__link" data-gladstone-phone>(07) 5550 0123</a>
       <span class="topbar__divider" aria-hidden="true"></span>
       <a href="#locations" class="topbar__link">Gladstone Central Shopping Centre, QLD</a>
       <span class="topbar__divider" aria-hidden="true"></span>
@@ -382,14 +382,14 @@
         <h2 class="locations-section__heading">Find Us in Gladstone</h2>
 
         <div class="locations-grid">
-          <article class="location-card">
-            <h3 class="location-card__title">Level Up Arena Gladstone</h3>
-            <address class="location-card__address">
+          <article class="location-card" data-gladstone-location-card>
+            <h3 class="location-card__title" data-gladstone-name>Level Up Arena Gladstone</h3>
+            <address class="location-card__address" data-gladstone-address>
               Inside Gladstone Central Shopping Centre, 45 – 69 Dawson Road, Gladstone QLD 4680
-              <span class="location-card__directions">Free undercover shopping centre parking right outside.</span>
+              <span class="location-card__directions" data-gladstone-directions>Free undercover shopping centre parking right outside.</span>
             </address>
-            <p class="location-card__hours"><strong>Hours:</strong> Coming soon</p>
-            <div class="location-card__contact">
+            <p class="location-card__hours" data-gladstone-hours><strong>Hours:</strong> Open 9:30am–7:30pm, seven days.</p>
+            <div class="location-card__contact" data-gladstone-contact>
               <a href="tel:+61755500123">(07) 5550 0123</a>
             </div>
             <div class="location-card__intro">
@@ -412,6 +412,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="directions-link"
+                data-gladstone-maps
               >
                 Get Directions →
               </a>
@@ -442,15 +443,15 @@
             <ul class="pricing-rows">
               <li class="pricing-row">
                 <span class="pricing-row__label">60 Mins Pass</span>
-                <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/children-1-12" data-rate-blocks="2">$18 <span class="pricing-row__sep">/</span> $23</span>
               </li>
               <li class="pricing-row">
                 <span class="pricing-row__label">120 Mins Pass</span>
-                <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/children-1-12" data-rate-blocks="4">$28 <span class="pricing-row__sep">/</span> $33</span>
               </li>
               <li class="pricing-row">
                 <span class="pricing-row__label">All Day Pass</span>
-                <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/children-1-12" data-rate-blocks="20">$38 <span class="pricing-row__sep">/</span> $43</span>
               </li>
             </ul>
 
@@ -458,15 +459,15 @@
             <ul class="pricing-rows">
               <li class="pricing-row">
                 <span class="pricing-row__label">60 Mins Pass</span>
-                <span class="pricing-row__price">$18 <span class="pricing-row__sep">/</span> $23</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/adults-13-plus" data-rate-blocks="2">$18 <span class="pricing-row__sep">/</span> $23</span>
               </li>
               <li class="pricing-row">
                 <span class="pricing-row__label">120 Mins Pass</span>
-                <span class="pricing-row__price">$28 <span class="pricing-row__sep">/</span> $33</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/adults-13-plus" data-rate-blocks="4">$28 <span class="pricing-row__sep">/</span> $33</span>
               </li>
               <li class="pricing-row">
                 <span class="pricing-row__label">All Day Pass</span>
-                <span class="pricing-row__price">$38 <span class="pricing-row__sep">/</span> $43</span>
+                <span class="pricing-row__price" data-rate-item="kids-play/adults-13-plus" data-rate-blocks="20">$38 <span class="pricing-row__sep">/</span> $43</span>
               </li>
               <li class="pricing-row">
                 <span class="pricing-row__label">Adults with Kids</span>

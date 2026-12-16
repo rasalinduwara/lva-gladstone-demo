@@ -156,7 +156,12 @@
     }
   });
 
-  /* 5. Newsletter Form */
+  /* 5. Newsletter Form (connected live to Admin Subscribers API) */
+  const isSameOrigin =
+    window.location.hostname.indexOf('levelup-arena-web') !== -1 || window.location.hostname === 'localhost';
+  const apiRoot = isSameOrigin ? '/api' : 'https://levelup-arena-api.vercel.app/api';
+  const webRoot = isSameOrigin ? '' : 'https://levelup-arena-web.vercel.app';
+
   const newsletterForm = document.querySelector('[data-newsletter-form]');
   const newsletterStatus = document.querySelector('[data-newsletter-status]');
 
@@ -165,6 +170,7 @@
       e.preventDefault();
       const emailInput = newsletterForm.querySelector('input[type="email"]');
       const consentInput = newsletterForm.querySelector('input[type="checkbox"]');
+      const submitBtn = newsletterForm.querySelector('button[type="submit"]');
 
       if (!emailInput || !emailInput.value.trim() || !emailInput.checkValidity()) {
         newsletterStatus.textContent = 'Please enter a valid email address.';
@@ -177,9 +183,39 @@
         return;
       }
 
-      newsletterStatus.textContent = 'Thanks for joining! We will keep you posted on Level Up Arena Gladstone.';
+      if (submitBtn) submitBtn.disabled = true;
+      newsletterStatus.textContent = 'Joining...';
       newsletterStatus.classList.remove('is-error');
-      newsletterForm.reset();
+
+      fetch(apiRoot + '/v1/public/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailInput.value.trim(),
+          consent: true,
+          website: '',
+          source: 'footer',
+        }),
+      })
+        .then(function (res) {
+          if (res.status === 202 || res.ok) {
+            newsletterStatus.textContent = 'Thanks for joining! Check your inbox to confirm your subscription.';
+            newsletterStatus.classList.remove('is-error');
+            newsletterForm.reset();
+          } else if (res.status === 429) {
+            newsletterStatus.textContent = 'Too many requests. Please try again in a moment.';
+            newsletterStatus.classList.add('is-error');
+          } else {
+            throw new Error('status ' + res.status);
+          }
+        })
+        .catch(function () {
+          newsletterStatus.textContent = 'Could not submit right now. Please try again shortly.';
+          newsletterStatus.classList.add('is-error');
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 
@@ -294,7 +330,7 @@
         p.appendChild(el('span', 'footer-location__label', 'Enquiries'));
         p.appendChild(document.createTextNode(' '));
         const a = el('a', 'footer-location__link', 'Send an enquiry');
-        a.href = enquiryHref;
+        a.href = v.slug ? enquiryHref + '?location=' + encodeURIComponent(v.slug) : enquiryHref;
         p.appendChild(a);
         card.appendChild(p);
       }
@@ -314,6 +350,88 @@
     });
   }
 
+  function formatAudShort(cents) {
+    if (typeof cents !== 'number') return null;
+    const dollars = cents / 100;
+    return '$' + (Number.isInteger(dollars) ? String(dollars) : dollars.toFixed(2));
+  }
+
+  function syncGladstoneDetails(gladstone) {
+    if (!gladstone) return;
+
+    // TopBar phone
+    const topPhone = document.querySelector('[data-gladstone-phone]');
+    if (topPhone && gladstone.phone && gladstone.phone.display) {
+      topPhone.textContent = gladstone.phone.display;
+      if (gladstone.phone.tel) topPhone.href = 'tel:' + gladstone.phone.tel;
+    }
+
+    // #locations card
+    const nameEl = document.querySelector('[data-gladstone-name]');
+    if (nameEl && gladstone.name) nameEl.textContent = gladstone.name;
+
+    const addrEl = document.querySelector('[data-gladstone-address]');
+    if (addrEl && Array.isArray(gladstone.addressLines) && gladstone.addressLines.length > 0) {
+      addrEl.textContent = '';
+      addrEl.appendChild(document.createTextNode(gladstone.addressLines.join(', ')));
+      if (gladstone.directions) {
+        addrEl.appendChild(el('span', 'location-card__directions', gladstone.directions));
+      }
+    }
+
+    const hoursEl = document.querySelector('[data-gladstone-hours]');
+    const hoursLines = summariseOpeningHours(gladstone.openingHours);
+    if (hoursEl && hoursLines.length > 0) {
+      hoursEl.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = 'Hours:';
+      hoursEl.appendChild(strong);
+      hoursEl.appendChild(document.createTextNode(' ' + hoursLines.join(' \u00b7 ')));
+    }
+
+    const contactEl = document.querySelector('[data-gladstone-contact]');
+    if (contactEl && (gladstone.phone || gladstone.email)) {
+      contactEl.textContent = '';
+      if (gladstone.phone && gladstone.phone.display) {
+        const a = el('a', '', gladstone.phone.display);
+        a.href = 'tel:' + (gladstone.phone.tel || gladstone.phone.display);
+        contactEl.appendChild(a);
+      }
+      if (gladstone.email) {
+        const a = el('a', '', gladstone.email);
+        a.href = 'mailto:' + gladstone.email;
+        contactEl.appendChild(a);
+      }
+    }
+
+    const mapsEl = document.querySelector('[data-gladstone-maps]');
+    if (mapsEl && gladstone.mapsUrl) mapsEl.href = gladstone.mapsUrl;
+
+    // #pricing rates
+    if (Array.isArray(gladstone.rates)) {
+      document.querySelectorAll('[data-rate-item][data-rate-blocks]').forEach(function (priceEl) {
+        const item = priceEl.getAttribute('data-rate-item');
+        const blocks = parseInt(priceEl.getAttribute('data-rate-blocks'), 10);
+        const weekdayRow = gladstone.rates.find(function (r) {
+          return r.itemKind === 'SESSION_TYPE' && r.item === item && r.durationBlocks === blocks && (r.dayType === 'WEEKDAY' || r.dayType === 'ALL' || !r.dayType);
+        });
+        const weekendRow = gladstone.rates.find(function (r) {
+          return r.itemKind === 'SESSION_TYPE' && r.item === item && r.durationBlocks === blocks && r.dayType === 'WEEKEND';
+        });
+        const wd = weekdayRow ? formatAudShort(weekdayRow.priceCents) : null;
+        const we = weekendRow ? formatAudShort(weekendRow.priceCents) : null;
+        if (wd && we) {
+          priceEl.textContent = '';
+          priceEl.appendChild(document.createTextNode(wd + ' '));
+          priceEl.appendChild(el('span', 'pricing-row__sep', '/'));
+          priceEl.appendChild(document.createTextNode(' ' + we));
+        } else if (wd) {
+          priceEl.textContent = wd;
+        }
+      });
+    }
+  }
+
   let lastSyncAt = 0;
   function syncFooterLocations() {
     if (!footerLocationsEl) return;
@@ -321,11 +439,8 @@
     if (now - lastSyncAt < 5000) return;
     lastSyncAt = now;
 
-    const isSameOrigin = window.location.hostname.indexOf('levelup-arena-web') !== -1 || window.location.hostname === 'localhost';
-    const catalogueUrl = isSameOrigin
-      ? '/api/v1/public/catalogue'
-      : 'https://levelup-arena-api.vercel.app/api/v1/public/catalogue';
-    const enquiryHref = isSameOrigin ? '/enquire' : 'https://levelup-arena-web.vercel.app/enquire';
+    const catalogueUrl = apiRoot + '/v1/public/catalogue';
+    const enquiryHref = webRoot + '/enquire';
 
     fetch(catalogueUrl)
       .then(function (res) {
@@ -335,6 +450,8 @@
       .then(function (data) {
         if (data && Array.isArray(data.venues) && data.venues.length > 0) {
           renderFooterLocations(data.venues, enquiryHref);
+          const gladstone = data.venues.find(function (v) { return v.slug === 'gladstone'; });
+          syncGladstoneDetails(gladstone);
         }
       })
       .catch(function () {
