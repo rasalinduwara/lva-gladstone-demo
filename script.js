@@ -5,34 +5,47 @@
 (function () {
   'use strict';
 
-  /* 1. Desktop Activities Dropdown */
-  const dropdownBtn = document.querySelector('[data-dropdown-toggle]');
-  const dropdownMenu = document.querySelector('[data-dropdown-menu]');
+  /* 1. Desktop Navigation Dropdowns (Activities & Locations) */
+  const dropdownContainers = Array.from(document.querySelectorAll('.nav-dropdown'));
+
+  function closeAllDropdowns(except) {
+    dropdownContainers.forEach(function (container) {
+      if (container === except) return;
+      const btn = container.querySelector('[data-dropdown-toggle]');
+      const menu = container.querySelector('[data-dropdown-menu]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.classList.remove('is-open');
+    });
+  }
 
   function closeDropdown() {
-    if (!dropdownBtn || !dropdownMenu) return;
-    dropdownBtn.setAttribute('aria-expanded', 'false');
-    dropdownMenu.classList.remove('is-open');
+    closeAllDropdowns(null);
   }
 
-  if (dropdownBtn && dropdownMenu) {
-    dropdownBtn.addEventListener('click', function (e) {
+  dropdownContainers.forEach(function (container) {
+    const btn = container.querySelector('[data-dropdown-toggle]');
+    const menu = container.querySelector('[data-dropdown-menu]');
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      const isOpen = dropdownBtn.getAttribute('aria-expanded') === 'true';
-      dropdownBtn.setAttribute('aria-expanded', String(!isOpen));
-      dropdownMenu.classList.toggle('is-open', !isOpen);
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeAllDropdowns(container);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      menu.classList.toggle('is-open', !isOpen);
     });
 
-    dropdownMenu.querySelectorAll('a').forEach(function (link) {
+    menu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', closeDropdown);
     });
+  });
 
-    document.addEventListener('click', function (e) {
-      if (!dropdownMenu.contains(e.target) && e.target !== dropdownBtn) {
-        closeDropdown();
-      }
+  document.addEventListener('click', function (e) {
+    const clickedInside = dropdownContainers.some(function (container) {
+      return container.contains(e.target);
     });
-  }
+    if (!clickedInside) closeDropdown();
+  });
 
   /* 2. Mobile Navigation Drawer */
   const mobileBtn = document.querySelector('[data-mobile-toggle]');

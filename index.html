@@ -66,7 +66,21 @@
           </div>
         </div>
 
-        <a href="#locations" class="nav-link">Location</a>
+        <div class="nav-dropdown">
+          <button
+            type="button"
+            class="nav-link"
+            aria-expanded="false"
+            aria-controls="locations-menu"
+            data-dropdown-toggle
+          >
+            Locations <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="locations-menu" class="dropdown-menu" data-dropdown-menu>
+            <a href="https://levelup-arena-web.vercel.app/" class="dropdown-link">Sale</a>
+            <a href="#top" class="dropdown-link">Gladstone</a>
+          </div>
+        </div>
         <a href="#parties" class="nav-link">Parties &amp; Events</a>
         <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#about" class="nav-link">About Us</a>
@@ -99,7 +113,13 @@
             <a href="#party-rooms">Party Rooms &amp; Packages</a>
           </div>
         </li>
-        <li><a href="#locations" class="mobile-drawer__link">Location</a></li>
+        <li>
+          <span class="mobile-drawer__link">Locations</span>
+          <div class="mobile-drawer__sub">
+            <a href="https://levelup-arena-web.vercel.app/">Sale</a>
+            <a href="#top">Gladstone</a>
+          </div>
+        </li>
         <li><a href="#parties" class="mobile-drawer__link">Parties &amp; Events</a></li>
         <li><a href="#pricing" class="mobile-drawer__link">Pricing</a></li>
         <li><a href="#gallery" class="mobile-drawer__link">Gallery</a></li>
